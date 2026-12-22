@@ -1,0 +1,110 @@
+lockfile_version: '4'
+apm_version: 1.0.0
+manifest_targets:
+- claude
+dependencies:
+- repo_url: pretre.vincent/apm-public-marketplace
+  name: bug-fixing-lite
+  host: innersource.soprasteria.com
+  resolved_commit: 4eea90241ab9ab495d2ba38991fb2017d1884026
+  version: 0.1.1
+  virtual_path: packages/bug-fixing-lite
+  is_virtual: true
+  package_type: skill_bundle
+  deployed_files:
+  - .claude/skills/bug-fixing-lite
+  - .claude/skills/bug-fixing-lite/SKILL.md
+  - .claude/skills/bug-fixing-lite/workflow.yml
+  deployed_file_hashes:
+    .claude/skills/bug-fixing-lite/SKILL.md: sha256:f05cbd39821cc8db16b61cbf93fcc81fa49b22474d3197a3988c13a441439bd5
+    .claude/skills/bug-fixing-lite/workflow.yml: sha256:3bb39949c356d40be42e0e0bd5f7d1924c8a610170f0a334429c2ce84efec468
+  content_hash: sha256:c0ae8e857bd7fbca7860e38f5b00d65c05a7ca43d9a07dc5a94000fe53fbe928
+  discovered_via: backbone-public
+  marketplace_plugin_name: bug-fixing-lite
+  source_url: https://innersource.soprasteria.com/pretre.vincent/apm-public-marketplace
+  source_digest: sha256:237412771cca3592743d344239e41c4fec03376355b2b471a8721a7d1cb4b11f
+  package_targets:
+  - agent-skills
+  - claude
+  - copilot
+  declared_license: UNLICENSED
+- repo_url: pretre.vincent/apm-public-marketplace
+  name: idea-to-spec-lite
+  host: innersource.soprasteria.com
+  resolved_commit: 4eea90241ab9ab495d2ba38991fb2017d1884026
+  version: 0.1.1
+  virtual_path: packages/idea-to-spec-lite
+  is_virtual: true
+  package_type: skill_bundle
+  deployed_files:
+  - .claude/skills/idea-to-spec-lite
+  - .claude/skills/idea-to-spec-lite/SKILL.md
+  - .claude/skills/idea-to-spec-lite/workflow.yml
+  deployed_file_hashes:
+    .claude/skills/idea-to-spec-lite/SKILL.md: sha256:5bd18b557952bd8b2031d80a7278900d6f065d20ab46ea2de571e89a9e34eb16
+    .claude/skills/idea-to-spec-lite/workflow.yml: sha256:e6ed8732303a06f1f965d1fe8e99fde1c87943e7442a077966ce27cbd6a65098
+  content_hash: sha256:9c204138e227066d743bde9378550e8a430ce2fcd9e40086b498e9e961701ef6
+  discovered_via: backbone-public
+  marketplace_plugin_name: idea-to-spec-lite
+  source_url: https://innersource.soprasteria.com/pretre.vincent/apm-public-marketplace
+  source_digest: sha256:237412771cca3592743d344239e41c4fec03376355b2b471a8721a7d1cb4b11f
+  package_targets:
+  - agent-skills
+  - claude
+  - copilot
+  declared_license: UNLICENSED
+deployments:
+- kind: project-relative
+  target: claude
+  value: .claude/skills/bug-fixing-lite
+  runtime: null
+  scope: project
+  owners:
+  - innersource.soprasteria.com/pretre.vincent/apm-public-marketplace/packages/bug-fixing-lite
+  active_owner: innersource.soprasteria.com/pretre.vincent/apm-public-marketplace/packages/bug-fixing-lite
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/bug-fixing-lite/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - innersource.soprasteria.com/pretre.vincent/apm-public-marketplace/packages/bug-fixing-lite
+  active_owner: innersource.soprasteria.com/pretre.vincent/apm-public-marketplace/packages/bug-fixing-lite
+  content_hash: sha256:f05cbd39821cc8db16b61cbf93fcc81fa49b22474d3197a3988c13a441439bd5
+- kind: project-relative
+  target: claude
+  value: .claude/skills/bug-fixing-lite/workflow.yml
+  runtime: null
+  scope: project
+  owners:
+  - innersource.soprasteria.com/pretre.vincent/apm-public-marketplace/packages/bug-fixing-lite
+  active_owner: innersource.soprasteria.com/pretre.vincent/apm-public-marketplace/packages/bug-fixing-lite
+  content_hash: sha256:3bb39949c356d40be42e0e0bd5f7d1924c8a610170f0a334429c2ce84efec468
+- kind: project-relative
+  target: claude
+  value: .claude/skills/idea-to-spec-lite
+  runtime: null
+  scope: project
+  owners:
+  - innersource.soprasteria.com/pretre.vincent/apm-public-marketplace/packages/idea-to-spec-lite
+  active_owner: innersource.soprasteria.com/pretre.vincent/apm-public-marketplace/packages/idea-to-spec-lite
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/idea-to-spec-lite/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - innersource.soprasteria.com/pretre.vincent/apm-public-marketplace/packages/idea-to-spec-lite
+  active_owner: innersource.soprasteria.com/pretre.vincent/apm-public-marketplace/packages/idea-to-spec-lite
+  content_hash: sha256:5bd18b557952bd8b2031d80a7278900d6f065d20ab46ea2de571e89a9e34eb16
+- kind: project-relative
+  target: claude
+  value: .claude/skills/idea-to-spec-lite/workflow.yml
+  runtime: null
+  scope: project
+  owners:
+  - innersource.soprasteria.com/pretre.vincent/apm-public-marketplace/packages/idea-to-spec-lite
+  active_owner: innersource.soprasteria.com/pretre.vincent/apm-public-marketplace/packages/idea-to-spec-lite
+  content_hash: sha256:e6ed8732303a06f1f965d1fe8e99fde1c87943e7442a077966ce27cbd6a65098

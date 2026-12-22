@@ -1,0 +1,23 @@
+name: idea-to-spec-lite
+steps:
+  - id: intent-capture
+    type: prompt
+    instruction: "Execute AIBB station intent-capture (Intent Capture) from workflow idea-to-spec. Use agent spec-orchestrator. Use skills: intent-capture. Inputs: context:user-request. Produce: intent.md. Pass the gate only when: Business goal is stated in outcome terms; Constraints and boundaries are explicit; Target users or personas are identified. Use outputs from earlier steps as context, preserve their evidence, and return a concise output summary."
+  - id: domain-enrichment
+    type: prompt
+    instruction: "Execute AIBB station domain-enrichment (Domain / Context Enrichment) from workflow idea-to-spec. Use agent spec-orchestrator. Use skills: brownfield-context, repo-analysis. Inputs: intent.md. Produce: context-brief.md. Pass the gate only when: Existing codebase patterns and constraints are documented (if brownfield); Domain terms are defined or a glossary is referenced. Use outputs from earlier steps as context, preserve their evidence, and return a concise output summary."
+  - id: specification
+    type: prompt
+    instruction: "Execute AIBB station specification (Feature Specification) from workflow idea-to-spec. Use agent spec-orchestrator. Use skills: spec-feature. Inputs: intent.md, context-brief.md (optional). Produce: spec.md. Pass the gate only when: Scope and out-of-scope are defined; Acceptance criteria are testable; User stories or scenarios are present. Use outputs from earlier steps as context, preserve their evidence, and return a concise output summary."
+  - id: clarification
+    type: prompt
+    instruction: "Execute AIBB station clarification (Clarification Loop) from workflow idea-to-spec. Use agent spec-orchestrator. Use skills: spec-clarify, spec-clarify-interactive. Inputs: spec.md. Produce: clarifications.md. Pass the gate only when: No unresolved blocker questions remain; All ambiguous terms are resolved. Use outputs from earlier steps as context, preserve their evidence, and return a concise output summary."
+  - id: nfr-definition
+    type: prompt
+    instruction: "Execute AIBB station nfr-definition (NFR Definition) from workflow idea-to-spec. Use agent spec-orchestrator. Use skills: nfr-review. Inputs: spec.md, clarifications.md. Produce: nfr-review.md. Pass the gate only when: Security, performance, resilience NFRs are defined; Observability requirements are stated; Each NFR has a measurable target. Use outputs from earlier steps as context, preserve their evidence, and return a concise output summary."
+  - id: architecture-sketch
+    type: prompt
+    instruction: "Execute AIBB station architecture-sketch (Architecture Sketch) from workflow idea-to-spec. Use agent architecture-governance. Use skills: architecture-guardrails. Inputs: spec.md, nfr-review.md, clarifications.md. Produce: architecture-review.md. Pass the gate only when: Architecture principles are satisfied; No unmitigated high-risk concerns; Key technology choices are justified. Use outputs from earlier steps as context, preserve their evidence, and return a concise output summary."
+  - id: spec-quality-gate
+    type: prompt
+    instruction: "Execute AIBB station spec-quality-gate (Spec Quality Gate) from workflow idea-to-spec. Use agent spec-orchestrator. Use skills: spec-quality-gate. Inputs: spec.md, clarifications.md, nfr-review.md, architecture-review.md. Produce: quality-gate.md. Pass the gate only when: No ambiguity blockers remain; Acceptance criteria are testable; NFRs are defined with measurable targets; Architecture risks are addressed. Use outputs from earlier steps as context, preserve their evidence, and return a concise output summary."

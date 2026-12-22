@@ -1,0 +1,23 @@
+name: bug-fixing-lite
+steps:
+  - id: triage
+    type: prompt
+    instruction: "Execute AIBB station triage (Triage) from workflow bug-fixing. Use agent spec-orchestrator. Use skills: spec-clarify. Inputs: bug-report.md. Produce: triage.md. Pass the gate only when: Severity and priority assigned; Affected components identified; Reproduction steps documented. Use outputs from earlier steps as context, preserve their evidence, and return a concise output summary."
+  - id: reproduce
+    type: prompt
+    instruction: "Execute AIBB station reproduce (Reproduce) from workflow bug-fixing. Use agent implementer. Use skills: code-implementation. Inputs: triage.md. Produce: reproduction-log.md. Pass the gate only when: Bug reliably reproduced; Environment and conditions documented. Use outputs from earlier steps as context, preserve their evidence, and return a concise output summary."
+  - id: root-cause
+    type: prompt
+    instruction: "Execute AIBB station root-cause (Root Cause Analysis) from workflow bug-fixing. Use agent spec-orchestrator. Use skills: knowledge-plane, repo-analysis. Inputs: reproduction-log.md. Produce: root-cause.md. Pass the gate only when: Root cause identified with evidence; Impact scope assessed. Use outputs from earlier steps as context, preserve their evidence, and return a concise output summary."
+  - id: fix
+    type: prompt
+    instruction: "Execute AIBB station fix (Fix Implementation) from workflow bug-fixing. Use agent implementer. Use skills: code-implementation. Inputs: root-cause.md, triage.md. Produce: fix-log.md. Pass the gate only when: Fix addresses root cause; Code compiles without errors; Existing tests pass. Use outputs from earlier steps as context, preserve their evidence, and return a concise output summary."
+  - id: regression
+    type: prompt
+    instruction: "Execute AIBB station regression (Regression Testing) from workflow bug-fixing. Use agent implementer. Use skills: code-implementation. Inputs: fix-log.md, reproduction-log.md. Produce: regression-report.md. Pass the gate only when: Regression test added for the bug; All existing tests still pass; Original reproduction steps no longer trigger the bug. Use outputs from earlier steps as context, preserve their evidence, and return a concise output summary."
+  - id: quality-validation
+    type: prompt
+    instruction: "Execute AIBB station quality-validation (Quality Validation) from workflow bug-fixing. Use agent quality-validation. Inputs: fix-log.md. Produce: quality-report.md. Execute the declared nested workflow: quality-validation. Pass the gate only when: All quality validation stations pass. Use outputs from earlier steps as context, preserve their evidence, and return a concise output summary."
+  - id: close
+    type: prompt
+    instruction: "Execute AIBB station close (Close) from workflow bug-fixing. Use agent spec-orchestrator. Use skills: spec-quality-gate. Inputs: triage.md, fix-log.md, regression-report.md, quality-report.md. Produce: closure.md. Pass the gate only when: Bug verified as fixed; Documentation updated. Use outputs from earlier steps as context, preserve their evidence, and return a concise output summary."

@@ -1,0 +1,18 @@
+name: agm-dashboard
+version: 1.0.0
+description: APM project for agm-dashboard
+# Which agent platforms to deploy to.
+# Resolution order: --target flag > this field > 'apm config set target'
+# > auto-detect from filesystem.
+# Accepted values: agent-skills, antigravity, claude, codex, copilot, cursor, gemini, grok-bot, grok-build, hermes, kiro, opencode, pi, windsurf
+targets:
+  - claude
+dependencies:
+  apm:
+    - git: https://innersource.soprasteria.com/pretre.vincent/apm-public-marketplace
+      path: packages/bug-fixing-lite
+    - git: https://innersource.soprasteria.com/pretre.vincent/apm-public-marketplace
+      path: packages/idea-to-spec-lite
+  mcp: []
+includes: auto
+scripts: {}
