@@ -1,0 +1,11 @@
+{
+  "provider": "github",
+  "target": "claude",
+  "marketplaces": [
+    {
+      "name": "backbone-public",
+      "source": "https://innersource.soprasteria.com/pretre.vincent/apm-public-marketplace",
+      "ref": "master"
+    }
+  ]
+}
